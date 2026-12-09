@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Temperature
+{
+    class celfar
+    {
+        float Cel, far;
+        double con;
+        void CelToFar()
+        {
+            Console.Write("Enter the Celcius:");
+            Cel = float.Parse(Console.ReadLine());
+            con = (Cel * 1.8) + 32;
+            Console.WriteLine("\n \n The Fahrenheit is: " + con);
+        }
+        void FarToCel()
+        {
+            Console.Write("Enter the Fahrenheit:");
+            far = float.Parse(Console.ReadLine());
+            con = (far - 32) * 0.56;
+            Console.WriteLine("\n \n The Celcius is: " + con);
+        }
+        static void Main(string[] args)
+        {
+            int i;
+            celfar a = new celfar();
+            do
+            {
+                Console.WriteLine("Enter tne option into convert i n \n \n 1) Celcius to Fahrenheit \n \n 2) Fahrenheit to Celcius");
+                int o = int.Parse(Console.ReadLine());
+                Console.WriteLine("************************");
+                switch (o)
+                {
+                    case 1:
+                        a.CelToFar();
+                        break;
+                    case 2:
+                        a.FarToCel();
+                        break;
+                    default:
+                        Console.WriteLine("Invalid Number");
+                        break;
+                }
+                Console.WriteLine("***********************");
+                Console.WriteLine("press 1 to continue and 0 to exit:");
+                i = int.Parse(Console.ReadLine());
+                Console.WriteLine("\n \n \n");
+            }
+            while (i == 1);
+        }
+    }
+}
