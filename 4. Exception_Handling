@@ -1,0 +1,55 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Exceptionhandling
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int a, b, c;
+            Console.WriteLine("********************************");
+            Console.WriteLine("       EXCEPTION HANDLING");
+            Console.WriteLine("********************************");
+            try
+            {
+                Console.Write("Enter the First Number: ");
+                a = int.Parse(Console.ReadLine());
+                Console.Write("Enter the Second Number: ");
+                b = int.Parse(Console.ReadLine());
+                c = a / b;
+                Console.WriteLine("The Division Result is: " + c);
+                int[] arr = { 10, 20, 30, 40, 50 };
+                Console.Write("Enter the Array Index: ");
+                int index = int.Parse(Console.ReadLine());
+                Console.WriteLine("Array Element: " + arr[index]);
+            }
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Error: Cannot divide by zero");
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Error: Enter valid integer values");
+            }
+            catch (IndexOutOfRangeException)
+            {
+                Console.WriteLine("Error: Invalid Array Index");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Error: " + e.Message);
+            }
+            finally
+            {
+                Console.WriteLine("********************************");
+                Console.WriteLine("Exception Handling Completed");
+                Console.WriteLine("********************************");
+            }
+            Console.ReadLine();
+        }
+    }
+}
