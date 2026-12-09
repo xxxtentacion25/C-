@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Overloading
+{
+    class overloads
+    {
+        int a, b, c;
+        float d, e, f;
+        String s;
+        overloads()
+        {
+            Console.WriteLine("Enter the First Integer:");
+            a = int.Parse(Console.ReadLine());
+            Console.WriteLine("Enter the Second Integer:");
+            b = int.Parse(Console.ReadLine());
+        }
+        overloads(float d, float e)
+        {
+            this.d = d;
+            this.e = e;
+                }
+        overloads(String s)
+        {
+            this.s = s;
+        }
+        void add()
+        {
+            c = a + b;
+            Console.WriteLine("***********************");
+            Console.WriteLine("the Addition is:" + c);
+        }
+void addf()
+        {
+            f = d + e;
+            Console.WriteLine("***********************");
+            Console.WriteLine("The Addition is:" + f);
+        }
+void adds()
+        {
+            String s1 = "You Typed : " + s;
+            Console.WriteLine("***********************");
+            Console.WriteLine(s1);
+        }
+        static void Main(string[] args)
+        {
+            overloads o1, o2, o3;
+            float i, j;
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\t Constructor overloading");
+            Console.WriteLine("***********************");
+            Console.WriteLine("\n\n\n");
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\t Calling Default Constructor");
+            Console.WriteLine("\t *********************");
+            o1 = new overloads();
+            o1.add();
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\n\n\n\n");
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("t Calling Float Constructor");
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("Enter the First Float Value:");
+            i = float.Parse(Console.ReadLine());
+            Console.WriteLine("Enter the Second Float Value:");
+            j = float.Parse(Console.ReadLine());
+            o2 = new overloads(i, j);
+            o2.addf();
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\n\n\n\\n");
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\t Calling String Constructor");
+            Console.WriteLine("\t *********************");
+            Console.WriteLine("\t Enter the String:");
+            String sa = Console.ReadLine();
+            o3 = new overloads(sa);
+            o3.adds();
+            Console.ReadLine();
+        }
+    }
+}
